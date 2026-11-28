@@ -1,64 +1,102 @@
 # Moonstone Music Player
 
-Moonstone Music Player is an Android application that allows users to search for, display, and play songs on their Android devices. It also provides the functionality to create and manage playlists, enabling users to curate their own personalized collections of songs.
-Features
+Moonstone Music Player ist eine Android App um lokale Musikdatein zu durchsuchen und abzuspielen.
+Du kannst außerdem Playlists erstellen und managen.
 
-    Song Search: Search for songs by title, artist, or album.
-    Song Display: View detailed information about songs, including title, artist, album, and duration.
-    Song Playback: Play songs within the app using the built-in media player.
-    Playlist Creation: Create and manage playlists to organize and categorize songs.
-    Playlist Management: Add songs to playlists, rename playlists, delete playlists, and reorder songs within playlists.
+Features:
 
-Installation
+- Songs darstellen und durchsuchen: Lokale Songs werden in einem Ordnerbaum angezeigt. Man kann auch gezielt nach Titel suchen.
+- Playlists: erstelle und verwalte Playlists
 
-    Clone the repository to your local machine using the following command:
+# Abhängigkeiten
 
-    bash
+## benötigte Abhängigkeiten
 
-    git clone https://github.com/your-username/moonstone-music-player.git
+### 17+ JDK
 
-    Open the project in Android Studio.
+JDK 17+ wird zur Entwicklung benötigt:
+```bash
+sudo apt install openjdk-21-jdk
+```
 
-    Build and run the project on an Android device or emulator.
+## empfohlene Abhängigkeiten
 
-    Add a api_keys.xml in the values folder in res. Add the api key like this:
-    '''<?xml version="1.0" encoding="utf-8"?>
-        <resources>
-            <string name="api_key">your_actual_api_key_here</string>
-        </resources>'''
+### Android cmdline-tools
 
-Usage
+Downloade und installiere [Android cmdline-tools](developer.android.com/studio#command-tools):
+```bash
+mkdir -p ~/Android/Sdk/cmdline-tools
+unzip commandlinetools-linux-*.zip -d ~/Android/Sdk/cmdline-tools
+mv ~/Android/Sdk/cmdline-tools/cmdline-tools ~/Android/Sdk/cmdline-tools/latest
+```
 
-    Launch the Moonstone Music Player app on your Android device.
+Füge dann die benötigten Entwicklungsvariablen dazu:
+```bash
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
+```
 
-    Use the search functionality to find songs by title, artist, or album.
+Plattformtools installieren:
+```bash
+sdkmanager --licenses
+sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+```
 
-    Tap on a song from the search results to view its detailed information.
+# Installation
 
-    Press the play button to start playing the selected song using the built-in media player.
 
-    To create a playlist, navigate to the playlist management section and select the "Create Playlist" option.
+```properties
+sdk.dir=/home/<NUTZERNAME>/Android/Sdk
+```
 
-    Provide a name for the new playlist and tap on the create button.
+# Entwicklung
 
-    To add songs to a playlist, go to the song display section, select a song, and choose the "Add to Playlist" option. Select the desired playlist from the available options.
+## Gradlew Wrapper
 
-    To manage playlists, go to the playlist management section. From there, you can rename playlists, delete playlists, and reorder songs within playlists.
+Mit dem gradlew Wrapper lässt sich die App einfach bauen:
+
+| Erklärung | Befehl | 
+| --- | --- |
+| Verfügbare Tasks anzeigen | ./gradlew tasks |
+| Debug-APK bauen (app/build/outputs/apk/debug/) | ./gradlew assembleDebug |
+| Bauen und aufs verbundene Gerät installieren | ./gradlew installDebug |
+| Lokale Unit-Tests | ./gradlew test |
+| Instrumented Tests auf Gerät/Emulator | ./gradlew connectedAndroidTest |
+| Lint-Report | ./gradlew lint |
+| Build-Ordner löschen | ./gradlew clean |
+| Dependency-Baum anzeigen | ./gradlew :app:dependencies |
+
+## ADB
+
+Mit der Android Debug Bridge kann 
+| Erklärung | Befehl | 
+| --- | --- |
+| App installieren aus APK Datei | adb install -r app/build/outputs/apk/debug/app-arm64-v8a-debug.apk | 
+| App starten | adb shell am start -n com.example.moonstonemusicplayer/com.example.moonstonemusicplayer.view.MainActivity |
+| App stoppen | adb shell am force-stop com.example.moonstonemusicplayer |
+| Appdaten löschen | adb shell pm clear com.example.moonstonemusicplayer |
+| App deinstallieren | adb uninstall com.example.moonstonemusicplayer | 
+
+| Erklärung | Befehl | 
+| --- | --- |
+| Logcat nur MMP | adb logcat --pid=$(adb shell pidof -s com.example.moonstonemusicplayer) |
+| Logcat nur MMP und Fehler | adb logcat --pid=$(adb shell pidof -s com.example.moonstonemusicplayer) *:E |
+
+Media Befehle:
+| Erklärung | Befehl | 
+| --- | --- |
+| Play/Pause Taste | adb shell input keyevent 85 |
+
 
 
 ## Licensing
 
-This project uses a dual licensing approach:
+Dieses Projekt hat eine duale Lizenz:
 
-1. Original Code:
-   - All rights reserved
-   - Modifications and derivative works are not permitted
-   - The code can only be used as provided
-
-2. Third-Party Dependencies:
-   - All dependencies maintain their original licenses (MIT and Apache 2.0)
-   - See THIRD_PARTY_LICENSES file for detailed information
-
-Please note that while you cannot modify the original code of MoonStone Music Player, 
-the third-party libraries used in this project maintain their open-source licenses 
-and can be used according to their respective terms.
+1. Projekt Code:
+    - Alle Rechte sind vorbehalten
+    - Änderungen und Erweiterungen sind verboten
+    - Der Code wird so genutzt wie er geliefert wird
+2. Third-Party Abhängigkeiten:
+    - Alle Abhängigkeiten behalten ihre originale Lizenzen (MIT und Apache 2.0)
+    - Siehe Datei [THIRD_PARTY_LICENSES](./THIRD_PARTY_LICENSES)
