@@ -35,7 +35,6 @@ import timber.log.Timber;
 
 public class FolderFragmentListener implements AdapterView.OnItemClickListener, View.OnClickListener, BrowserManager.AfterFileDeletion {
   
-  private static final boolean DEBUG = false;
   private static File[] FolderSonglist;
   private final FolderFragment folderFragment;
   private FolderListAdapter folderListAdapter;

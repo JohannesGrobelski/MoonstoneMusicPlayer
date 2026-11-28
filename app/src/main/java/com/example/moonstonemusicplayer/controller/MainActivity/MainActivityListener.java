@@ -30,7 +30,6 @@ import com.example.moonstonemusicplayer.controller.PlayListActivity.MediaPlayerS
 import com.example.moonstonemusicplayer.model.PlayListActivity.Song;
 import com.example.moonstonemusicplayer.view.MainActivity;
 import com.example.moonstonemusicplayer.view.SettingsActivity;
-import com.example.moonstonemusicplayer.view.mainactivity_fragments.AudiobookFragment;
 import com.example.moonstonemusicplayer.view.mainactivity_fragments.FolderFragment;
 import com.example.moonstonemusicplayer.view.mainactivity_fragments.PlayListFragment;
 import com.example.moonstonemusicplayer.view.settingsactivity_fragments.SettingsFragment;
@@ -197,10 +196,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
             ((FolderFragment) fragments[0]).sortSongsByName();
             break;
           }
-          case 1: {
-            ((AudiobookFragment) fragments[1]).sortSongsByName();
-            break;
-          }
           case 2: {
             ((PlayListFragment) fragments[2]).sortSongsByName();
             break;
@@ -213,10 +208,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
         switch (currentItem) {
           case 0: {
             ((FolderFragment) fragments[0]).sortSongsByArtist();
-            break;
-          }
-          case 1: {
-            ((AudiobookFragment) fragments[1]).sortSongsByArtist();
             break;
           }
           case 2: {
@@ -233,10 +224,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
             ((FolderFragment) fragments[0]).sortSongsByDuration();
             break;
           }
-          case 1: {
-            ((AudiobookFragment) fragments[1]).sortSongsByDuration();
-            break;
-          }
           case 2: {
             ((PlayListFragment) fragments[2]).sortSongsByDuration();
             break;
@@ -251,10 +238,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
             ((FolderFragment) fragments[0]).sortSongsByGenre();
             break;
           }
-          case 1: {
-            ((AudiobookFragment) fragments[1]).sortSongsByGenre();
-            break;
-          }
           case 2: {
             ((PlayListFragment) fragments[2]).sortSongsByGenre();
             break;
@@ -267,10 +250,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
         switch (currentItem) {
           case 0: {
             ((FolderFragment) fragments[0]).reverse();
-            break;
-          }
-          case 1: {
-            ((AudiobookFragment) fragments[1]).reverse();
             break;
           }
           case 2: {
@@ -312,11 +291,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
         ((FolderFragment) fragments[0]).searchMusic(query);
         break;
       }
-      case 1: {
-        Timber.v("search the current fragment FolderFragment");
-        ((AudiobookFragment) fragments[1]).searchMusic(query);
-        break;
-      }
       case 2: {
         Timber.v("search the current fragment PlayListFragment");
         ((PlayListFragment) fragments[2]).searchMusic(query);
@@ -340,9 +314,6 @@ public class MainActivityListener implements SearchView.OnQueryTextListener {
       switch(currentItem){
         case 0: {
           return ((FolderFragment) fragments[0]).onBackpressed();
-        }
-        case 1: {
-          return ((AudiobookFragment) fragments[1]).onBackpressed();
         }
         case 2: {
           return ((PlayListFragment) fragments[2]).onBackpressed();

@@ -41,8 +41,4 @@ public class NonSwipeableViewPager extends ViewPager {
     public boolean onInterceptTouchEvent(MotionEvent event) {
         return swipeEnabled && super.onInterceptTouchEvent(event);
     }
-
-    public void setSwipeEnabled(boolean enabled) {
-        swipeEnabled = enabled;
-    }
 }

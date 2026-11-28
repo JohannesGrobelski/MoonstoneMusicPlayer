@@ -28,6 +28,7 @@ public class Constants {
   public interface NOTIFICATION_ID {
     int FOREGROUND_SERVICE = 101;
   }
+
   public static Bitmap getDefaultAlbumArt(Context context) {
     Bitmap bm = null;
     BitmapFactory.Options options = new BitmapFactory.Options();

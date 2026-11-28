@@ -39,12 +39,9 @@ import androidx.fragment.app.FragmentTransaction;
 
 import com.example.moonstonemusicplayer.R;
 import com.example.moonstonemusicplayer.controller.MainActivity.MainActivityListener;
-import com.example.moonstonemusicplayer.view.mainactivity_fragments.AudiobookFragment;
 import com.example.moonstonemusicplayer.view.mainactivity_fragments.FolderFragment;
 import com.example.moonstonemusicplayer.view.mainactivity_fragments.MainactivitySectionsPagerAdapter;
 import com.example.moonstonemusicplayer.view.mainactivity_fragments.PlayListFragment;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 
 import timber.log.Timber;
@@ -52,11 +49,8 @@ import timber.log.Timber;
 public class MainActivity extends AppCompatActivity {
   private final int PERMISSION_REQUEST_CODE = 678;
   private final int PERMISSION_REQUEST_MEDIA_AUDIO = 679;
-  private static final int IMPORT_PLAYLIST_REQUEST_CODE = 680;
   public static final String SONG_DIRECT_EXTRA = "SONG_DIRECT_EXTRA";
 
-
-  
   public SearchView searchView;
   MainActivityListener mainActivityListener;
 
@@ -69,84 +63,62 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    try {
-        super.onCreate(savedInstanceState);
+    super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.activity_main);
-        sectionsPagerAdapter = new MainactivitySectionsPagerAdapter(this, getSupportFragmentManager());
+    setContentView(R.layout.activity_main);
+    sectionsPagerAdapter = new MainactivitySectionsPagerAdapter(this, getSupportFragmentManager());
 
-        viewPager = findViewById(R.id.view_pager_main);
-        viewPager.setSwipeEnabled(false); // Disable swiping
-        viewPager.setAdapter(sectionsPagerAdapter);
-        viewPager.setCurrentItem(0);
-        tabs = findViewById(R.id.mainactivity_tabs);
-        tabs.setupWithViewPager(viewPager);
-        tabs.setSelectedTabIndicatorColor(getResources().getColor(R.color.white));
-        FloatingActionButton fab = findViewById(R.id.fab);
+    viewPager = findViewById(R.id.view_pager_main);
+    viewPager.setAdapter(sectionsPagerAdapter);
+    viewPager.setCurrentItem(0);
+    tabs = findViewById(R.id.mainactivity_tabs);
+    tabs.setupWithViewPager(viewPager);
 
-        mainActivityListener = new MainActivityListener(this,sectionsPagerAdapter.getFragments());
-        tabs.addOnTabSelectedListener(
-            new TabLayout.ViewPagerOnTabSelectedListener(viewPager) {
-              @Override
-              public void onTabSelected(TabLayout.Tab tab) {
-                super.onTabSelected(tab);
-                tabSelected = tab.getPosition();
-                if(tabSelected == 1){//playlist fragment
-                  if(sectionsPagerAdapter.getFragments()[1] != null
-                      && sectionsPagerAdapter.getFragments()[1] instanceof PlayListFragment){
-                        ((PlayListFragment) sectionsPagerAdapter.getFragments()[1])
-                          .playlistFragmentListener.reloadPlaylistManager();
-                  }
-                }
-              }
-            });
+    tabs.setSelectedTabIndicatorColor(getResources().getColor(R.color.white));
 
-        fab.setOnClickListener(new View.OnClickListener() {
+    mainActivityListener = new MainActivityListener(this, sectionsPagerAdapter.getFragments());
+
+    tabs.addOnTabSelectedListener(
+        new TabLayout.ViewPagerOnTabSelectedListener(viewPager) {
           @Override
-          public void onClick(View view) {
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show();
+          public void onTabSelected(TabLayout.Tab tab) {
+            super.onTabSelected(tab);
+            tabSelected = tab.getPosition();
+            if(tabSelected == 1){//playlist fragment
+              if(sectionsPagerAdapter.getFragments()[1] != null
+                  && sectionsPagerAdapter.getFragments()[1] instanceof PlayListFragment){
+                    ((PlayListFragment) sectionsPagerAdapter.getFragments()[1])
+                      .playlistFragmentListener.reloadPlaylistManager();
+              }
+            }
           }
         });
-        Toolbar toolbar = findViewById(R.id.playlist_toolbar);
-        setSupportActionBar(toolbar);
-    
 
-        // Handle the intent when the activity is created
-        handleIncomingIntent(getIntent());
+    Toolbar toolbar = findViewById(R.id.playlist_toolbar);
+    setSupportActionBar(toolbar);
 
-        showMediaAudioPermission();
-        showMediaAudioPermission();
+    showMediaAudioPermission();
 
-        PlayListFragment.preloadPlaylistManager(this);
+    PlayListFragment.preloadPlaylistManager(this);
 
-        deletetionIntentSenderLauncher =
-                registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), result -> {
-                  if (result.getResultCode() == Activity.RESULT_OK) {
-                    // Handle the successful deletion
-                    int position = viewPager.getCurrentItem();
-                    switch (position){
-                      case 0: {
-                        ((FolderFragment) sectionsPagerAdapter.getFragments()[position]).refreshFolderList();
-                        break;
-                      }
-                      case 1: {
-                        ((AudiobookFragment) sectionsPagerAdapter.getFragments()[position]).refreshFolderList();
-                        break;
-                      }
-                      case 2: {
-                        ((PlayListFragment) sectionsPagerAdapter.getFragments()[position]).refreshFolderList();
-                        break;
-                      }
-                    }
-                  } else {
-                    // Handle the cancellation or failure
-                  }
-                });
-    }
-    catch(Exception e) {
-        Timber.e(e, "Fehler bei Initialisierung");
-    }
+    deletetionIntentSenderLauncher = registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), result -> {
+      if (result.getResultCode() == Activity.RESULT_OK) {
+        // Handle the successful deletion
+        int position = viewPager.getCurrentItem();
+        switch (position){
+          case 0: {
+            ((FolderFragment) sectionsPagerAdapter.getFragments()[position]).refreshFolderList();
+            break;
+          }
+          case 1: {
+            ((PlayListFragment) sectionsPagerAdapter.getFragments()[position]).refreshFolderList();
+            break;
+          }
+        }
+      } else {
+        // Handle the cancellation or failure
+      }
+    });
   }
 
   @Override
@@ -160,8 +132,6 @@ public class MainActivity extends AppCompatActivity {
     super.onResume();
     mainActivityListener.onResume();
   }
-
-
 
   public void showMediaAudioPermission() {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // For SDK >= 30
@@ -218,24 +188,26 @@ public class MainActivity extends AppCompatActivity {
 
   @Override
   public void onBackPressed() {
-    if(!mainActivityListener.onBackPressed()){
+    if (!mainActivityListener.onBackPressed()) {
       super.onBackPressed();
     }
   }
+
   @Override
   public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
     if (requestCode == PERMISSION_REQUEST_CODE) {
       if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-        Toast.makeText(this, "Permission Granted - Retry", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, "Permission Granted - Restart App", Toast.LENGTH_LONG).show();
+        this.restartApp();
       } else {
         Toast.makeText(this, "Permission Denied", Toast.LENGTH_LONG).show();
       }
     }
     if (requestCode == PERMISSION_REQUEST_MEDIA_AUDIO) {
       if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-        Toast.makeText(this, "Permission Granted - Retry", Toast.LENGTH_LONG).show();
-        reloadBrowserFragment();
+        Toast.makeText(this, "Permission Granted - Restart App", Toast.LENGTH_LONG).show();
+        this.restartApp();
       } else {
         Toast.makeText(this, "Permission Denied", Toast.LENGTH_LONG).show();
       }
@@ -246,39 +218,7 @@ public class MainActivity extends AppCompatActivity {
     return deletetionIntentSenderLauncher;
   }
 
-  public void requestWritePermission() {
-    // Permission is not granted, request it
-    ActivityCompat.requestPermissions(this,
-            new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},
-            PERMISSION_REQUEST_CODE);
-  }
-
-  public boolean checkPermissions() {
-    if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-            == PackageManager.PERMISSION_GRANTED) {
-      Toast.makeText(this,"Permission is granted", Toast.LENGTH_LONG).show();
-      return true;
-    } else {
-      Toast.makeText(this,"Permission is revoked", Toast.LENGTH_LONG).show();
-      ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 1);
-      return false;
-    }
-  }
-
-  private void showCustomMediaLocationPermissionDialog() {
-    new AlertDialog.Builder(this)
-            .setTitle("Media Location Access")
-            .setMessage("This app needs access to media location to function properly (please allow the audio permission under app permissions).")
-            .setPositiveButton("OK", (dialog, which) -> {
-              finish();
-            })
-            .show();
-  }
-
-  private void showMediaLocationExplanation(String title,
-                               String message,
-                               final String permission,
-                               final int permissionRequestCode) {
+  private void showMediaLocationExplanation(String title, String message, final String permission, final int permissionRequestCode) {
     AlertDialog.Builder builder = new AlertDialog.Builder(this);
     builder.setTitle(title)
             .setMessage(message)
@@ -290,49 +230,14 @@ public class MainActivity extends AppCompatActivity {
     builder.create().show();
   }
 
-  private void reloadBrowserFragment() {
-    Fragment browserFragment = null;
-    browserFragment = getSupportFragmentManager().findFragmentByTag(sectionsPagerAdapter.getFragments()[1].getTag());
-    final FragmentTransaction ft = getSupportFragmentManager().beginTransaction();
-    ft.detach(browserFragment);
-    ft.attach(browserFragment);
-    ft.commit();
+  /** This will restart the app after READ permissions (for storage access)
+   *  are granted. This is necessary as without restart the files will not be
+   *  shown.
+   */
+  private void restartApp() {
+    Intent intent = new Intent(this, MainActivity.class);
+    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+    this.startActivity(intent);
+    android.os.Process.killProcess(android.os.Process.myPid());
   }
-
-  private void handleIncomingIntent(android.content.Intent intent) {
-    if (intent != null && Intent.ACTION_VIEW.equals(intent.getAction())) {
-      Uri audioUri = intent.getData(); // Get the URI of the selected file
-
-      String filePath = getRealPathFromURI(this, audioUri);
-      if (filePath != null) {
-        // Launch PlayListActivity with the selected file
-        Toast.makeText(this, "Incoming: "+filePath, Toast.LENGTH_LONG).show();
-        Intent intentPlaylistActivity = new Intent(this, PlayListActivity.class);
-        intentPlaylistActivity.putExtra(SONG_DIRECT_EXTRA,filePath);
-        this.startActivity(intentPlaylistActivity);
-      } else {
-        Toast.makeText(this, "No audio file selected", Toast.LENGTH_SHORT).show();
-      }
-    }
-  }
-
-  private String getRealPathFromURI(Context context, Uri uri) {
-    Cursor cursor = null;
-    try {
-      String[] proj = {MediaStore.MediaColumns.DATA};
-      cursor = context.getContentResolver().query(uri, proj, null, null, null);
-      if (cursor != null && cursor.moveToFirst()) {
-        int column_index = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA);
-        return cursor.getString(column_index);
-      }
-    } catch (Exception e) {
-      e.printStackTrace();
-    } finally {
-      if (cursor != null) {
-        cursor.close();
-      }
-    }
-    return null;
-  }
-
 }

@@ -26,10 +26,10 @@ import com.example.moonstonemusicplayer.R;
 public class MainactivitySectionsPagerAdapter extends FragmentPagerAdapter {
 
   @StringRes
-  private static final int[] TAB_TITLES = new int[]{R.string.tab_folders,R.string.tab_audiobooks,R.string.tab_playlists};
+  private static final int[] TAB_TITLES = new int[]{R.string.tab_folders,R.string.tab_playlists};
   private final Context mContext;
 
-  Fragment[] fragments = new Fragment[3];
+  Fragment[] fragments = new Fragment[2];
 
   public MainactivitySectionsPagerAdapter(Context context, FragmentManager fm) {
     super(fm);
@@ -43,14 +43,10 @@ public class MainactivitySectionsPagerAdapter extends FragmentPagerAdapter {
     if(position == 0){
       fragments[0] = FolderFragment.newInstance();
       return fragments[0];
-    } else if(position == 1){
-      fragments[1] = AudiobookFragment.newInstance();
+    } else {
+      fragments[1] = PlayListFragment.newInstance();
       return fragments[1];
-    } else if(position == 2){
-      fragments[2] = PlayListFragment.newInstance();
-      return fragments[2];
     }
-    return null;
   }
 
   public Fragment[] getFragments(){

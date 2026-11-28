@@ -8,7 +8,6 @@
 
 package com.example.moonstonemusicplayer.view;
 
-import static com.example.moonstonemusicplayer.view.mainactivity_fragments.AudiobookFragment.FOLDERAUDIOBOOKINDEXEXTRA;
 import static com.example.moonstonemusicplayer.view.mainactivity_fragments.FolderFragment.FOLDERSONGINDEXEXTRA;
 
 import android.content.pm.ActivityInfo;
@@ -33,11 +32,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.moonstonemusicplayer.R;
-import com.example.moonstonemusicplayer.controller.MainActivity.AudiobookFragment.AudiobookFragmentListener;
 import com.example.moonstonemusicplayer.controller.MainActivity.FolderFragment.FolderFragmentListener;
 import com.example.moonstonemusicplayer.controller.MainActivity.PlaylistFragment.PlaylistFragmentListener;
 import com.example.moonstonemusicplayer.controller.Utility.DrawableUtils;
-import com.example.moonstonemusicplayer.view.mainactivity_fragments.AudiobookFragment;
 import com.example.moonstonemusicplayer.view.mainactivity_fragments.FolderFragment;
 import com.example.moonstonemusicplayer.view.settingsactivity_fragments.SettingsFragment;
 import com.woxthebox.draglistview.DragListView;
@@ -93,11 +90,7 @@ public class PlayListActivity extends AppCompatActivity {
     if(getIntent().hasExtra(FolderFragment.FOLDERSONGINDEXEXTRA)) {
       song_index = getIntent().getIntExtra(FOLDERSONGINDEXEXTRA, 0);
       playListActivityListener = new com.example.moonstonemusicplayer.controller.PlayListActivity.PlayListActivityListener(this, FolderFragmentListener.getFolderSonglist(), song_index, playlist_name);
-    } else if(getIntent().hasExtra(AudiobookFragment.FOLDERAUDIOBOOKINDEXEXTRA)) {
-      song_index = getIntent().getIntExtra(FOLDERAUDIOBOOKINDEXEXTRA, 0);
-      playListActivityListener = new com.example.moonstonemusicplayer.controller.PlayListActivity.PlayListActivityListener(this, AudiobookFragmentListener.getAudiobookAudiobooklist(), song_index, playlist_name);
-    }
-    else if(getIntent().hasExtra(PlaylistFragmentListener.PLAYLISTINDEXEXTRA)){
+    } else if(getIntent().hasExtra(PlaylistFragmentListener.PLAYLISTINDEXEXTRA)){
       song_index = getIntent().getIntExtra(PlaylistFragmentListener.PLAYLISTINDEXEXTRA,0);
       if(getIntent().hasExtra(PlaylistFragmentListener.PLAYLISTNAMEEXTRA)){
         playlist_name = getIntent().getStringExtra(PlaylistFragmentListener.PLAYLISTNAMEEXTRA);

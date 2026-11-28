@@ -35,8 +35,6 @@ import java.io.File;
 import java.util.List;
 
 public class FolderListAdapter extends ArrayAdapter<File> {
-  
-
 
   private final List<File> folderSongList;
   private final Context context;

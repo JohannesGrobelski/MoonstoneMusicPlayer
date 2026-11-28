@@ -621,7 +621,7 @@ public class PlayListActivityListener
     };
   }
 
-  /** animate the progress seek bar through a thread changes seekbar progress every second*/
+  /** Animate the progress seek bar through a thread changes seekbar progress every second. */
   private void animateMediaplayerProgressOnSeekbar(){
     final Handler mHandler = new Handler();
     //Make sure you update Seekbar on UI thread
@@ -640,7 +640,6 @@ public class PlayListActivityListener
     };
     playListActivity.runOnUiThread(seekbarAnimationThread);
   }
-
 
   /** bind songlistview to songlistadapter using the songList of musicplayer*/
   private void bindSongListAdapterToSongListView(List<Object> itemList){

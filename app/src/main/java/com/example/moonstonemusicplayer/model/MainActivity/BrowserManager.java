@@ -630,10 +630,6 @@ public class BrowserManager {
   }
 
   private static void getAudioFilesFromMediaStore(Context context, List<File> audioFiles) {
-    if(!hasStorageMediaPermissions(context)){
-      Toast.makeText(context, "No Storage Permissions!", Toast.LENGTH_SHORT).show();
-    }
-
     // Define the columns to retrieve from the MediaStore
     String[] projection = {
             MediaStore.Audio.Media.DATA,

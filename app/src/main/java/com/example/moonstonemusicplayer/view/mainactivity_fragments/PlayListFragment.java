@@ -49,12 +49,31 @@ public class PlayListFragment extends Fragment {
   public DragListView dlv_playlistSongList;
 
   private ImageView iv_playlistBack;
-
+  private static final Object PLAYLIST_MANAGER_LOCK = new Object();
 
   public static void preloadPlaylistManager(Context context){
+    Context appContext = context.getApplicationContext();
     new Thread(() -> {
-        playlistListManager = new PlaylistListManager(context);
+        getOrCreatePlaylistManager(appContext);
     }).start();
+  }
+
+  /**
+   * Thread-sichere Erzeugung/Zugriff auf den Singleton-Manager.
+   * Kann sowohl vom Preload-Thread als auch vom UI-Thread aufgerufen werden.
+   */
+  private static PlaylistListManager getOrCreatePlaylistManager(Context context) {
+    PlaylistListManager result = playlistListManager;
+    if (result == null) {
+      synchronized (PLAYLIST_MANAGER_LOCK) {
+        result = playlistListManager;
+        if (result == null) {
+          result = new PlaylistListManager(context.getApplicationContext());
+          playlistListManager = result;
+        }
+      }
+    }
+    return result;
   }
 
   public static PlayListFragment newInstance() {
@@ -112,9 +131,7 @@ public class PlayListFragment extends Fragment {
   @Override
   public void onAttach(@NonNull Context context) {
     super.onAttach(context);
-    if(playlistListManager == null){
-        playlistListManager = new PlaylistListManager(this.getContext());
-    }
+    getOrCreatePlaylistManager(context);
   }
 
   @Override
@@ -138,11 +155,13 @@ public class PlayListFragment extends Fragment {
   }
 
   public PlaylistListManager getPlaylistManager(){
-    return playlistListManager;
+    return getOrCreatePlaylistManager(requireContext());
   }
 
   public void reloadPlaylistManager(Context context){
-      playlistListManager = new PlaylistListManager(context); 
+      synchronized (PLAYLIST_MANAGER_LOCK) {
+        playlistListManager = new PlaylistListManager(context.getApplicationContext());
+      }
   }
 
   public void searchMusic(String query) {
